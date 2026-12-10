@@ -1,6 +1,6 @@
 # Open WebUI
 
-Réutiliser les modèles et pipelines d'une instance Open WebUI existante
+Use the models and pipelines of an existing Open WebUI instance as the AI provider of Gladys (local network).
 
 _Intégration Open WebUI pour Gladys Assistant._
 

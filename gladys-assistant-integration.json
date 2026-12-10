@@ -1,179 +1,159 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "ai",
   "name": "Open WebUI",
   "description": {
-    "en": "Réutiliser les modèles et pipelines d'une instance Open WebUI existante",
-    "fr": "Intégration Open WebUI pour Gladys Assistant.",
-    "de": "Open WebUI-Integration für Gladys Assistant.",
-    "es": "Integración de Open WebUI para Gladys Assistant."
+    "en": "Use the models and pipelines of your Open WebUI server as Gladys's AI",
+    "fr": "Utilisez les modèles et pipelines de votre Open WebUI comme IA de Gladys",
+    "de": "Nutzen Sie Modelle und Pipelines Ihres Open WebUI als KI von Gladys",
+    "es": "Usa los modelos y pipelines de tu Open WebUI como IA de Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-open-webui:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-open-webui/main/cover.png",
   "categories": ["assistants"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Gladys sends its AI requests to your Open WebUI server. Create an API key in Open WebUI (Settings, Account) and pick a model or pipeline. Open WebUI sees every chat message, so keep it on your network.",
+        "fr": "Gladys envoie ses requêtes d'IA à votre serveur Open WebUI. Créez une clé d'API dans Open WebUI (Réglages, Compte) et choisissez un modèle ou un pipeline. Open WebUI voit chaque message du chat : gardez-le sur votre réseau.",
+        "de": "Gladys sendet seine KI-Anfragen an Ihren Open-WebUI-Server. Erstellen Sie in Open WebUI einen API-Schlüssel (Einstellungen, Konto) und wählen Sie ein Modell oder eine Pipeline. Open WebUI sieht jede Chat-Nachricht, halten Sie es in Ihrem Netzwerk.",
+        "es": "Gladys envía sus peticiones de IA a su servidor Open WebUI. Cree una clave de API en Open WebUI (Ajustes, Cuenta) y elija un modelo o pipeline. Open WebUI ve cada mensaje del chat: manténgalo en su red."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://docs.openwebui.com/getting-started/api-endpoints/",
+          "label": {
+            "en": "Open WebUI API documentation",
+            "fr": "Documentation de l'API Open WebUI",
+            "de": "Open-WebUI-API-Dokumentation",
+            "es": "Documentación de la API de Open WebUI"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "base_url",
+      "type": "string",
+      "label": {
+        "en": "Open WebUI address",
+        "fr": "Adresse d'Open WebUI",
+        "de": "Open-WebUI-Adresse",
+        "es": "Dirección de Open WebUI"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "URL of your Open WebUI server. 172.30.0.1 reaches the machine running Gladys.",
+        "fr": "URL de votre serveur Open WebUI. 172.30.0.1 désigne la machine qui héberge Gladys.",
+        "de": "URL Ihres Open-WebUI-Servers. 172.30.0.1 ist der Rechner, auf dem Gladys läuft.",
+        "es": "URL de su servidor Open WebUI. 172.30.0.1 es la máquina donde se ejecuta Gladys."
+      },
+      "placeholder": {
+        "en": "e.g. http://172.30.0.1:3000",
+        "fr": "ex. http://172.30.0.1:3000",
+        "de": "z. B. http://172.30.0.1:3000",
+        "es": "p. ej. http://172.30.0.1:3000"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "http://172.30.0.1:3000"
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Created in Open WebUI, Settings, Account (starts with sk-).",
+        "fr": "Créée dans Open WebUI, Réglages, Compte (commence par sk-).",
+        "de": "In Open WebUI erstellt, Einstellungen, Konto (beginnt mit sk-).",
+        "es": "Creada en Open WebUI, Ajustes, Cuenta (empieza por sk-)."
+      },
+      "required": true
+    },
+    {
+      "key": "model",
+      "type": "string",
+      "label": {
+        "en": "Model",
+        "fr": "Modèle",
+        "de": "Modell",
+        "es": "Modelo"
+      },
+      "description": {
+        "en": "Id of the Open WebUI model or pipeline answering the chat. Use the test button to list them.",
+        "fr": "Identifiant du modèle ou pipeline d'Open WebUI qui répond au chat. Le bouton de test les liste.",
+        "de": "ID des Open-WebUI-Modells oder der Pipeline für den Chat. Die Test-Schaltfläche listet sie auf.",
+        "es": "ID del modelo o pipeline de Open WebUI que responde al chat. El botón de prueba los lista."
+      },
+      "placeholder": {
+        "en": "e.g. llama3.1:8b",
+        "fr": "ex. llama3.1:8b",
+        "de": "z. B. llama3.1:8b",
+        "es": "p. ej. llama3.1:8b"
+      },
+      "required": true
+    },
+    {
+      "key": "fast_model",
+      "type": "string",
+      "label": {
+        "en": "Fast model (optional)",
+        "fr": "Modèle rapide (facultatif)",
+        "de": "Schnelles Modell (optional)",
+        "es": "Modelo rápido (opcional)"
+      },
+      "description": {
+        "en": "Smaller model for the intent router, which runs before each message. Empty: the model above.",
+        "fr": "Modèle plus petit pour le routeur d'intentions, lancé avant chaque message. Vide : le modèle ci-dessus.",
+        "de": "Kleineres Modell für den Intent-Router, der vor jeder Nachricht läuft. Leer: das obige Modell.",
+        "es": "Modelo más pequeño para el enrutador de intenciones, previo a cada mensaje. Vacío: el modelo de arriba."
+      },
+      "required": false
+    },
+    {
+      "key": "timeout_seconds",
+      "type": "number",
+      "label": {
+        "en": "Timeout (s)",
+        "fr": "Délai maximal (s)",
+        "de": "Zeitlimit (s)",
+        "es": "Tiempo límite (s)"
+      },
+      "description": {
+        "en": "How long to wait for an answer, in seconds (Gladys gives up after 120).",
+        "fr": "Durée d'attente d'une réponse, en secondes (Gladys abandonne après 120).",
+        "de": "Wartezeit auf eine Antwort in Sekunden (Gladys bricht nach 120 ab).",
+        "es": "Tiempo de espera de una respuesta, en segundos (Gladys se rinde a los 120)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 100,
+      "min": 10,
+      "max": 115
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection and list the models",
+        "fr": "Tester la connexion et lister les modèles",
+        "de": "Verbindung testen und Modelle auflisten",
+        "es": "Probar la conexión y listar los modelos"
       },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
-    {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "timeout_seconds": 20
     }
   ]
 }
