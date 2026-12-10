@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Open WebUI integration, created from the Gladys JavaScript template.
+- Open WebUI as an AI provider (manifest type `ai`): Gladys chat, intent and digest requests are forwarded to the OpenAI-compatible API of a local Open WebUI server, with an optional fast model for the intent router.
+- Configuration: address, API key (secret), model, fast model, timeout; a "Test the connection" button listing the available models and pipelines.
+- Manifest and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The demo devices, weather example, scene triggers, scene actions and widget of the template.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version, 0.16.1.
 
 [Unreleased]: https://github.com/gboulvin/gladys-open-webui/commits/main
