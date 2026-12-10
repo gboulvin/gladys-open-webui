@@ -6,7 +6,7 @@ Nutzen Sie die Modelle und Pipelines Ihres bestehenden Open-WebUI-Servers als KI
 
 - Ein Open-WebUI-Server, den Gladys in Ihrem lokalen Netzwerk erreicht (z. B. `http://172.30.0.1:3000`, wenn er auf demselben Rechner wie Gladys läuft).
 - Ein API-Schlüssel: in Open WebUI unter **Einstellungen → Konto → API-Schlüssel**.
-- Gladys 5.1.0 oder neuer.
+- Gladys 5.3.0 oder neuer.
 
 ## Installation
 

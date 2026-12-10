@@ -23,5 +23,6 @@ the notes of the version's GitHub Release.
 ### Changed
 
 - The SDK `@gladysassistant/integration-sdk` is at its latest version, 0.16.1.
+- Minimum Gladys version raised to 5.3.0, required by the store for manifest type `ai`.
 
 [Unreleased]: https://github.com/gboulvin/gladys-open-webui/commits/main
