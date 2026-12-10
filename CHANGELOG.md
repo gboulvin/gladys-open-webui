@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - Open WebUI as an AI provider (manifest type `ai`): Gladys chat, intent and digest requests are forwarded to the OpenAI-compatible API of a local Open WebUI server, with an optional fast model for the intent router.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 - The SDK `@gladysassistant/integration-sdk` is at its latest version, 0.16.1.
 - Minimum Gladys version raised to 5.3.0, required by the store for manifest type `ai`.
 
-[Unreleased]: https://github.com/gboulvin/gladys-open-webui/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-open-webui/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-open-webui/releases/tag/v1.1.0
