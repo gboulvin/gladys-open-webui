@@ -6,7 +6,7 @@ Use the models and pipelines of your existing Open WebUI server as the AI of Gla
 
 - An Open WebUI server reachable from Gladys on your local network (for example `http://172.30.0.1:3000` when it runs on the same machine as Gladys).
 - An API key: in Open WebUI, **Settings → Account → API keys**.
-- Gladys 5.1.0 or later.
+- Gladys 5.3.0 or later.
 
 ## Installation
 

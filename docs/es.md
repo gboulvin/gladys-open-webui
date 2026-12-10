@@ -6,7 +6,7 @@ Usa los modelos y pipelines de tu servidor Open WebUI existente como IA de Glady
 
 - Un servidor Open WebUI accesible desde Gladys en tu red local (por ejemplo `http://172.30.0.1:3000` si está en la misma máquina que Gladys).
 - Una clave de API: en Open WebUI, **Ajustes → Cuenta → Claves de API**.
-- Gladys 5.1.0 o posterior.
+- Gladys 5.3.0 o posterior.
 
 ## Instalación
 
